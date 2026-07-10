@@ -107,3 +107,58 @@ def listar_chamados_detalhados():
     conexao.close()
 
     return {"chamados_detalhados": resultado}
+
+
+# Estrutura da nova Rota no FastAPI
+@app.put("/chamados/{chamado_id}/status")
+def atualizar_status_chamado(chamado_id: int, novo_status: str):
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor()
+
+    # 1. Primeiro, vamos verificar se o chamado com esse ID realmente exixte
+    cursor.execute("SELECT id FROM chamados WHERE id = ?", (chamado_id,))
+    chamado_exixte = cursor.fetchone()
+
+    if chamado_exixte is None:
+        conexao.close()
+        raise HTTPException(
+            status_code=404,
+            detail="chamado não encontrado! Não foi possível atualizar o status.",
+        )
+
+    # 2. Se ele exixtir, fazemos o UPDATE usando o WHERE para salvar apenas no ID certo
+    cursor.execute(
+        "UPDATE chamados SET status = ? WHERE id = ?", (novo_status, chamado_id)
+    )
+
+    conexao.commit()
+    conexao.close()
+
+    return {
+        "mensagem": f"Status do chamado {chamado_id} atualizado com sucesso para '{novo_status}'!"
+    }
+
+
+# Rota delete
+@app.delete("/chamados/{chamado_id}")
+def deletar_chamado(chamado_id: int):
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor()
+
+    # Verificamos se o chamado realmente exixte antes de deletarmos
+    cursor.execute("SELECT id FROM chamados WHERE id = ?", (chamado_id,))
+    chamado_exixte = cursor.fetchone()
+
+    if chamado_exixte is None:
+        conexao.close()
+        raise HTTPException(
+            status_code=404, detail="Chamado não encontrado! Não foi possível deletar."
+        )
+
+    # 2. Se exixtir, deletamos usando WHERE para apagar apenas o ID selecionado
+    cursor.execute("DELETE FROM chamados WHERE id = ?", (chamado_id,))
+
+    conexao.commit()
+    conexao.close()
+
+    return {"mensagem": f"chamado {chamado_id} deletado com sucesso do sistema!"}
