@@ -1,30 +1,23 @@
-# 🚀 Python FastAPI CRUD API
+# Customer Support Ticket API (CRUD)
 
-A production-ready asynchronous backend API built with **Python**, **FastAPI**, and **SQLite**. This project showcases a full CRUD (Create, Read, Update, Delete) workflow for session management, designed with clean architecture principles.
+A robust and production-ready backend REST API built with **Python** and **FastAPI** to manage customer support tickets. This project implements a full CRUD architecture integrated with a relational **SQLite** database.
 
----
+## 🚀 Features
+
+- **Create**: Register new customers and support tickets.
+- **Read**: Fetch detailed ticket logs using advanced relational queries (`INNER JOIN`).
+- **Update**: Update ticket status securely using conditional queries (`WHERE`).
+- **Delete**: Remove resolved or cancelled tickets safely from the system.
 
 ## 🛠️ Technologies Used
 
-* **Python 3**
-* **FastAPI** (Modern, fast web framework for building APIs)
-* **Uvicorn** (Lightning-fast ASGI server implementation)
-* **SQLite 3** (Lightweight relational database)
+- **Python 3.13**
+- **FastAPI** (Web Framework)
+- **SQLite3** (Relational Database)
+- **Uvicorn** (ASGI Server)
 
----
+## 🔧 How to Run the Project Locally
 
-## ⚙️ Features & Endpoints
-
-The API automatically generates interactive documentation (Swagger UI) at `/docs`.
-
-* `GET /` - Fetch all saved data/sessions from the database.
-* `POST /` - Insert new records dynamically into the database.
-* `DELETE /deletar-sessao/{id}` - Delete specific entries using unique path parameters.
-
----
-
-## 💻 How to Run Locally
-
-1. Clone this repository:
+1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/lucasdev-backend/EstudosEuropa.git](https://github.com/lucasdev-backend/EstudosEuropa.git)
+   git clone [https://github.com/lucasdev-backend/fastapi-sistema-chamados.git](https://github.com/lucasdev-backend/fastapi-sistema-chamados.git)
